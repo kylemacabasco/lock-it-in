@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function CreateListScreen() {
+  const [title, setTitle] = useState('');
   const [items, setItems] = useState<string[]>(['']);
 
   const addItem = () => {
@@ -36,7 +37,7 @@ export default function CreateListScreen() {
     const now = Date.now();
     const newList: TodoList = {
       id: Date.now().toString(),
-      title: 'My List',
+      title: title.trim() || 'My List',
       items: validItems.map(text => ({
         id: Math.random().toString(),
         text,
@@ -71,7 +72,20 @@ export default function CreateListScreen() {
 
       <ThemedView style={styles.card}>
         <ThemedView style={styles.inputSection}>
-          <ThemedText style={styles.label}>Todo Items</ThemedText>
+          <ThemedText style={styles.label}>List Title</ThemedText>
+          <TextInput
+            style={styles.titleInput}
+            placeholder="My Todo List"
+            value={title}
+            onChangeText={setTitle}
+            placeholderTextColor="#999"
+          />
+        </ThemedView>
+
+        <View style={styles.divider} />
+
+        <ThemedView style={styles.inputSection}>
+          <ThemedText style={styles.label}>Items</ThemedText>
           
           {items.map((item, index) => (
             <View key={index} style={styles.itemRow}>
@@ -172,6 +186,15 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
+  titleInput: {
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+    borderRadius: 12,
+    padding: 14,
+    fontSize: 16,
+    color: '#111',
+    backgroundColor: '#fafafa',
+  },
   itemRow: { 
     flexDirection: 'row', 
     alignItems: 'center', 
@@ -267,4 +290,3 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 });
-
